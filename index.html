@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en" data-view="resume">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aditya Veer — Resume &amp; CV | B.Tech AI &amp; ML</title>
+  <meta
+    name="description"
+    content="Minimalist white-theme Resume and Curriculum Vitae of Aditya Veer, 1st Semester B.Tech AI &amp; ML student at Institute of Foreign Trade and Management University (IFTMU), Moradabad."
+  />
+
+  <!-- Editorial & Technical Fonts (with clean system fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Subtle Floating Header -->
+  <header class="site-header" id="siteHeader">
+    <a href="#top" class="brand" aria-label="Aditya Veer Home">
+      <span class="brand__monogram">AV</span>
+      <span class="brand__text">Aditya Veer</span>
+    </a>
+
+    <!-- Resume vs. Full CV Switcher -->
+    <div class="view-switch" role="tablist" aria-label="Document view mode">
+      <button
+        type="button"
+        class="view-switch__btn is-active"
+        role="tab"
+        aria-selected="true"
+        data-set-view="resume"
+        id="tabResume"
+      >
+        Resume
+      </button>
+      <button
+        type="button"
+        class="view-switch__btn"
+        role="tab"
+        aria-selected="false"
+        data-set-view="cv"
+        id="tabCV"
+      >
+        Full CV
+      </button>
+      <span class="view-switch__slider" aria-hidden="true"></span>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" class="btn-primary" id="printBtn" title="Print or Save as PDF">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9V2h12v7"></path>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        <span class="hide-sm">Save PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Minimal Side Chapter Rail (Desktop) -->
+  <nav class="chapter-rail" aria-label="Section navigation">
+    <a href="#about" class="chapter-rail__item is-active" data-section="about">
+      <span class="chapter-rail__num">01</span>
+      <span class="chapter-rail__label">About</span>
+    </a>
+    <a href="#education" class="chapter-rail__item" data-section="education">
+      <span class="chapter-rail__num">02</span>
+      <span class="chapter-rail__label">Education</span>
+    </a>
+    <a href="#skills" class="chapter-rail__item" data-section="skills">
+      <span class="chapter-rail__num">03</span>
+      <span class="chapter-rail__label">Skills</span>
+    </a>
+    <a href="#projects" class="chapter-rail__item" data-section="projects">
+      <span class="chapter-rail__num">04</span>
+      <span class="chapter-rail__label">Projects</span>
+    </a>
+    <a href="#experience" class="chapter-rail__item" data-section="experience">
+      <span class="chapter-rail__num">05</span>
+      <span class="chapter-rail__label">Experience</span>
+    </a>
+    <a href="#academic" class="chapter-rail__item cv-only" data-section="academic">
+      <span class="chapter-rail__num">06</span>
+      <span class="chapter-rail__label">Research</span>
+    </a>
+    <a href="#certifications" class="chapter-rail__item cv-only" data-section="certifications">
+      <span class="chapter-rail__num">07</span>
+      <span class="chapter-rail__label">Credentials</span>
+    </a>
+    <a href="#contact" class="chapter-rail__item" data-section="contact">
+      <span class="chapter-rail__num">08</span>
+      <span class="chapter-rail__label">Contact</span>
+    </a>
+  </nav>
+
+  <main id="top">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" aria-label="Introduction">
+      <canvas id="neuralCanvas" class="hero__canvas" aria-hidden="true"></canvas>
+
+      <div class="container hero__inner">
+        <div class="hero__top-meta reveal-load" style="--delay: 0ms">
+          <span class="status-pill">
+            <span class="status-pill__dot" aria-hidden="true"></span>
+            <span data-field="status">1st Semester · Open to Learning &amp; Collaborations</span>
+          </span>
+          <span class="mono-meta" data-field="docType">RESUME &amp; CURRICULUM VITAE · 2026</span>
+        </div>
+
+        <div class="hero__showcase">
+          <div class="hero__title-wrap" data-parallax="-0.12">
+            <p class="hero__kicker reveal-load" style="--delay: 80ms">
+              Hello, I am
+            </p>
+            <h1 class="hero__name">
+              <span class="line-mask">
+                <span class="line-inner" style="--delay: 140ms" data-field="firstName">ADITYA</span>
+              </span>
+              <span class="line-mask">
+                <span class="line-inner hero__name--simple" style="--delay: 240ms" data-field="lastName">VEER</span>
+              </span>
+            </h1>
+          </div>
+
+          <figure class="hero__portrait-wrap reveal-load" style="--delay: 220ms" data-parallax="-0.05">
+            <div class="hero__portrait">
+              <img
+                src="profile.jpg"
+                alt="Portrait of Aditya Veer"
+                class="hero__portrait-img"
+                width="900"
+                height="1200"
+              />
+            </div>
+          </figure>
+        </div>
+
+        <div class="hero__bottom-grid reveal-load" style="--delay: 360ms">
+          <div class="hero__role-block">
+            <p class="hero__degree" data-field="degree">
+              B.Tech in Artificial Intelligence &amp; Machine Learning
+            </p>
+            <p class="hero__summary" data-field="tagline">
+              First-semester undergraduate building strong foundations in programming, mathematics, artificial intelligence, and modern web development.
+            </p>
+          </div>
+
+          <div class="hero__quick-meta">
+            <div class="quick-meta__item">
+              <span class="mono-label">Institution</span>
+              <span class="quick-meta__val" data-field="institution">Institute of Foreign Trade and Management University (IFTMU), Moradabad</span>
+            </div>
+            <div class="quick-meta__item">
+              <span class="mono-label">Location</span>
+              <span class="quick-meta__val" data-field="location">Bijnor, Uttar Pradesh, India</span>
+            </div>
+            <div class="quick-meta__item">
+              <span class="mono-label">Email</span>
+              <a class="quick-meta__val quick-meta__link" data-field="emailLink" href="mailto:adityaveer0607@gmail.com">
+                <span data-field="email">adityaveer0607@gmail.com</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__cta-row reveal-load" style="--delay: 460ms">
+          <a href="#projects" class="btn-solid">
+            Explore Work
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+          <a href="#contact" class="btn-outline">Get in Touch</a>
+          <span class="scroll-cue" aria-hidden="true">
+            <span class="scroll-cue__line"></span>
+            Scroll to explore
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KINETIC MARQUEE ==================== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marqueeTrack">
+        <div class="marquee__group">
+          <span>Artificial Intelligence</span><i class="marquee__dot"></i>
+          <span>Machine Learning</span><i class="marquee__dot"></i>
+          <span>Deep Learning</span><i class="marquee__dot"></i>
+          <span>Computer Vision</span><i class="marquee__dot"></i>
+          <span>Natural Language Processing</span><i class="marquee__dot"></i>
+          <span>Generative AI</span><i class="marquee__dot"></i>
+          <span>Python &amp; PyTorch</span><i class="marquee__dot"></i>
+          <span>Data Structures</span><i class="marquee__dot"></i>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span>Artificial Intelligence</span><i class="marquee__dot"></i>
+          <span>Machine Learning</span><i class="marquee__dot"></i>
+          <span>Deep Learning</span><i class="marquee__dot"></i>
+          <span>Computer Vision</span><i class="marquee__dot"></i>
+          <span>Natural Language Processing</span><i class="marquee__dot"></i>
+          <span>Generative AI</span><i class="marquee__dot"></i>
+          <span>Python &amp; PyTorch</span><i class="marquee__dot"></i>
+          <span>Data Structures</span><i class="marquee__dot"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 01 ABOUT ==================== -->
+    <section class="section" id="about" data-observe>
+      <div class="container split-layout">
+        <div class="split-layout__aside">
+          <div class="sticky-head reveal">
+            <span class="section-index">01 / PROFILE</span>
+            <h2 class="section-title">About <em>Me</em></h2>
+            <p class="section-desc">
+              Curious builder focused on turning machine learning theory into clean, dependable software.
+            </p>
+          </div>
+        </div>
+
+        <div class="split-layout__main">
+          <p class="editorial-lead reveal" data-field="bio">
+            I am <strong>Aditya Veer</strong> from <strong>Bijnor, Uttar Pradesh</strong>, currently in the <strong>1st Semester of B.Tech in Artificial Intelligence &amp; Machine Learning</strong> at <strong>Institute of Foreign Trade and Management University (IFTMU), Moradabad</strong>. I am focused on strengthening my core fundamentals in programming, mathematics, AI/ML, and clean web interfaces while communicating comfortably in both <strong>English and Hindi</strong>.
+          </p>
+
+          <div class="metrics-strip stagger-group">
+            <div class="metric-card reveal">
+              <span class="metric-card__value" data-field="degreeShort">B.Tech</span>
+              <span class="metric-card__label">AI &amp; Machine Learning</span>
+            </div>
+            <div class="metric-card reveal">
+              <span class="metric-card__value">1st Sem</span>
+              <span class="metric-card__label">Currently Pursuing (2026–2030)</span>
+            </div>
+            <div class="metric-card reveal">
+              <span class="metric-card__value">~75%</span>
+              <span class="metric-card__label">Class XII (PCM) · Approx.</span>
+            </div>
+            <div class="metric-card reveal">
+              <span class="metric-card__value">~85%</span>
+              <span class="metric-card__label">Class X · Approx.</span>
+            </div>
+          </div>
+
+          <div class="focus-tags reveal">
+            <span class="mono-label">Interests &amp; Languages</span>
+            <div class="chip-row">
+              <span class="chip">Artificial Intelligence &amp; ML</span>
+              <span class="chip">Python Programming</span>
+              <span class="chip">Web Development</span>
+              <span class="chip">Problem Solving</span>
+              <span class="chip">English</span>
+              <span class="chip">Hindi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02 EDUCATION ==================== -->
+    <section class="section section--tinted" id="education" data-observe>
+      <div class="container split-layout">
+        <div class="split-layout__aside">
+          <div class="sticky-head reveal">
+            <span class="section-index">02 / ACADEMICS</span>
+            <h2 class="section-title" aria-label="Education"><span aria-hidden="true">Edu<em>cation</em></span></h2>
+            <p class="section-desc">
+              Academic foundation in computer science, probability, linear algebra, and artificial intelligence.
+            </p>
+          </div>
+        </div>
+
+        <div class="split-layout__main">
+          <div class="timeline" data-timeline>
+            <div class="timeline__track" aria-hidden="true">
+              <div class="timeline__fill"></div>
+            </div>
+
+            <article class="timeline__item reveal">
+              <div class="timeline__node" aria-hidden="true"></div>
+              <div class="timeline__meta">
+                <span class="mono-badge" data-field="eduPeriod">2026 — Present</span>
+                <span class="timeline__location" data-field="locationEdu">Moradabad, Uttar Pradesh</span>
+              </div>
+              <h3 class="timeline__title" data-field="degreeTitle">Bachelor of Technology (B.Tech) in Artificial Intelligence &amp; Machine Learning</h3>
+              <p class="timeline__org" data-field="institutionEdu">Institute of Foreign Trade and Management University (IFTMU), Moradabad</p>
+              <p class="timeline__text">
+                Currently in the 1st Semester, focusing on building foundational knowledge in computer science, engineering mathematics, programming fundamentals, and introductory AI &amp; ML concepts.
+              </p>
+              <div class="chip-row chip-row--compact">
+                <span class="chip chip--subtle">1st Semester (Ongoing)</span>
+                <span class="chip chip--subtle">CGPA / GPA: Awaited</span>
+                <span class="chip chip--subtle">Expected Graduation: 2030</span>
+                <span class="chip chip--subtle">AI &amp; ML Track</span>
+              </div>
+            </article>
+
+            <article class="timeline__item reveal">
+              <div class="timeline__node" aria-hidden="true"></div>
+              <div class="timeline__meta">
+                <span class="mono-badge">Higher Secondary</span>
+                <span class="timeline__location">Bijnor, Uttar Pradesh</span>
+              </div>
+              <h3 class="timeline__title">Senior Secondary (Class XII — PCM)</h3>
+              <p class="timeline__org">Physics, Chemistry &amp; Mathematics</p>
+              <p class="timeline__text">
+                Completed higher secondary schooling in the PCM stream, building an analytical base in mathematics, physics, and logical problem solving.
+              </p>
+              <div class="chip-row chip-row--compact">
+                <span class="chip chip--subtle">Percentage: Approx. 75%</span>
+                <span class="chip chip--subtle">Stream: PCM</span>
+              </div>
+            </article>
+
+            <article class="timeline__item reveal">
+              <div class="timeline__node" aria-hidden="true"></div>
+              <div class="timeline__meta">
+                <span class="mono-badge">Secondary</span>
+                <span class="timeline__location">Bijnor, Uttar Pradesh</span>
+              </div>
+              <h3 class="timeline__title">Secondary School (Class X)</h3>
+              <p class="timeline__org">High School Education</p>
+              <p class="timeline__text">
+                Strong foundation across Mathematics, Science, English, and Hindi.
+              </p>
+              <div class="chip-row chip-row--compact">
+                <span class="chip chip--subtle">Percentage: Approx. 85%</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03 SKILLS ==================== -->
+    <section class="section" id="skills" data-observe>
+      <div class="container split-layout">
+        <div class="split-layout__aside">
+          <div class="sticky-head reveal">
+            <span class="section-index">03 / CAPABILITIES</span>
+            <h2 class="section-title">Technical <em>Skills</em></h2>
+            <p class="section-desc">
+              Languages, ML frameworks, data tooling, and core engineering fundamentals. Update bars to reflect your comfort level.
+            </p>
+          </div>
+        </div>
+
+        <div class="split-layout__main">
+          <div class="skills-grid stagger-group">
+            <div class="skill-group reveal">
+              <div class="skill-group__head">
+                <span class="mono-index">A.</span>
+                <h3>Languages</h3>
+              </div>
+              <div class="skill-bars">
+                <div class="skill-bar" data-level="88">
+                  <div class="skill-bar__row">
+                    <span>Python</span>
+                    <span class="mono-label">Core</span>
+                  </div>
+                  <div class="skill-bar__track"><div class="skill-bar__fill"></div></div>
+                </div>
+                <div class="skill-bar" data-level="76">
+                  <div class="skill-bar__row">
+                    <span>C / C++</span>
+                    <span class="mono-label">DSA</span>
+                  </div>
+                  <div class="skill-bar__track"><div class="skill-bar__fill"></div></div>
+                </div>
+                <div class="skill-bar" data-level="72">
+                  <div class="skill-bar__row">
+                    <span>SQL</span>
+                    <span class="mono-label">Data</span>
+                  </div>
+                  <div class="skill-bar__track"><div class="skill-bar__fill"></div></div>
+                </div>
+                <div class="skill-bar" data-level="68">
+                  <div class="skill-bar__row">
+                    <span>JavaScript / HTML / CSS</span>
+                    <span class="mono-label">Web</span>
+                  </div>
+                  <div class="skill-bar__track"><div class="skill-bar__fill"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="skill-group reveal">
+              <div class="skill-group__head">
+                <span class="mono-index">B.</span>
+                <h3>AI &amp; Machine Learning</h3>
+              </div>
+              <div class="skill-bars">
+                <div class="skill-bar" data-level="84">
+                  <div class="skill-bar__row">
+                    <span>NumPy, Pandas, Matplotlib</span>
+                    <span class="mono-label">EDA</span>
+                  </div>
+                  <div class="skill-bar__track"><div class="skill-bar__fill"></div></div>
+                </div>
+                <div class="skill-bar" data-level="80">
+                  <div class="skill-bar__row">
+                    <span>Scikit-learn</span>
+                    <span class="mono-label">Classical ML</span>
+                  </div>
+                  <div class="skill-bar__track"><div class="skill-bar__fill"></div></div>
+                </div>
+                <div class="skill-bar" data-level="75">
+                  <div class="skill-bar__row">
+                    <span>PyTorch / TensorFlow</span>
+                    <span class="mono-label">Deep Learning</span>
+                  </div>
+                  <div class="skill-bar__track"><div class="skill-bar__fill"></div></div>
+                </div>
+                <div class="skill-bar" data-level="70">
+                  <div class="skill-bar__row">
+                    <span>OpenCV &amp; Hugging Face</span>
+                    <span class="mono-label">CV / NLP</span>
+                  </div>
+                  <div class="skill-bar__track"><div class="skill-bar__fill"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="skill-group skill-group--wide reveal">
+              <div class="skill-group__head">
+                <span class="mono-index">C.</span>
+                <h3>Tools, Platforms &amp; Core Concepts</h3>
+              </div>
+              <div class="chip-row">
+                <span class="chip">Git &amp; GitHub</span>
+                <span class="chip">Jupyter Notebook</span>
+                <span class="chip">Google Colab</span>
+                <span class="chip">VS Code</span>
+                <span class="chip">FastAPI / Streamlit</span>
+                <span class="chip">Docker Basics</span>
+                <span class="chip">REST APIs</span>
+                <span class="chip">Feature Engineering</span>
+                <span class="chip">Model Evaluation</span>
+                <span class="chip">Data Structures &amp; Algorithms</span>
+                <span class="chip">Object-Oriented Programming</span>
+                <span class="chip">Linux CLI</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Extra Coursework Matrix visible in Full CV -->
+          <div class="coursework-panel cv-only reveal">
+            <div class="skill-group__head">
+              <span class="mono-index">D.</span>
+              <h3>Relevant B.Tech Coursework</h3>
+            </div>
+            <ul class="clean-list two-col">
+              <li>Supervised &amp; Unsupervised Learning</li>
+              <li>Artificial Neural Networks &amp; Deep Learning</li>
+              <li>Natural Language Processing</li>
+              <li>Computer Vision Fundamentals</li>
+              <li>Discrete Mathematics &amp; Graph Theory</li>
+              <li>Probability, Statistics &amp; Stochastic Processes</li>
+              <li>Design &amp; Analysis of Algorithms</li>
+              <li>Database Management Systems</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04 PROJECTS ==================== -->
+    <section class="section section--tinted" id="projects" data-observe>
+      <div class="container split-layout">
+        <div class="split-layout__aside">
+          <div class="sticky-head reveal">
+            <span class="section-index">04 / SELECTED WORK</span>
+            <h2 class="section-title">Featured <em>Projects</em></h2>
+            <p class="section-desc">
+              Replace these sample AI/ML project templates with your own repositories and benchmarks. Click any card for details.
+            </p>
+          </div>
+        </div>
+
+        <div class="split-layout__main">
+          <div class="project-list">
+            <article
+              class="project-card reveal"
+              tabindex="0"
+              role="button"
+              data-project="0"
+              aria-label="Open details for Smart Document Q&A with RAG"
+            >
+              <div class="project-card__top">
+                <span class="mono-index">01</span>
+                <span class="mono-badge">Template · NLP / RAG</span>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Document Q&amp;A Assistant (RAG Pipeline)</h3>
+                <p class="project-card__summary">
+                  End-to-end retrieval-augmented generation app for querying academic PDFs with chunked embeddings, semantic search, and cited answers.
+                </p>
+              </div>
+              <div class="project-card__footer">
+                <div class="chip-row chip-row--compact">
+                  <span class="chip chip--subtle">Python</span>
+                  <span class="chip chip--subtle">Sentence-Transformers</span>
+                  <span class="chip chip--subtle">FAISS</span>
+                  <span class="chip chip--subtle">FastAPI</span>
+                </div>
+                <span class="project-card__arrow" aria-hidden="true">↗</span>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal"
+              tabindex="0"
+              role="button"
+              data-project="1"
+              aria-label="Open details for Real-Time Image Classifier"
+            >
+              <div class="project-card__top">
+                <span class="mono-index">02</span>
+                <span class="mono-badge">Template · Computer Vision</span>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Vision Classification &amp; Grad-CAM Visualizer</h3>
+                <p class="project-card__summary">
+                  Transfer-learned convolutional network with data augmentation and live Grad-CAM heatmaps explaining model predictions on test images.
+                </p>
+              </div>
+              <div class="project-card__footer">
+                <div class="chip-row chip-row--compact">
+                  <span class="chip chip--subtle">PyTorch</span>
+                  <span class="chip chip--subtle">OpenCV</span>
+                  <span class="chip chip--subtle">ResNet</span>
+                  <span class="chip chip--subtle">Streamlit</span>
+                </div>
+                <span class="project-card__arrow" aria-hidden="true">↗</span>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal"
+              tabindex="0"
+              role="button"
+              data-project="2"
+              aria-label="Open details for Predictive Analytics Dashboard"
+            >
+              <div class="project-card__top">
+                <span class="mono-index">03</span>
+                <span class="mono-badge">Template · Classical ML</span>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Tabular Predictive Modeling &amp; Benchmarking</h3>
+                <p class="project-card__summary">
+                  Comparative pipeline evaluating Logistic Regression, Random Forest, and XGBoost with cross-validation, hyperparameter tuning, and error analysis.
+                </p>
+              </div>
+              <div class="project-card__footer">
+                <div class="chip-row chip-row--compact">
+                  <span class="chip chip--subtle">Scikit-learn</span>
+                  <span class="chip chip--subtle">Pandas</span>
+                  <span class="chip chip--subtle">SHAP</span>
+                  <span class="chip chip--subtle">Jupyter</span>
+                </div>
+                <span class="project-card__arrow" aria-hidden="true">↗</span>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal cv-only"
+              tabindex="0"
+              role="button"
+              data-project="3"
+              aria-label="Open details for Sentiment & Trend Explorer"
+            >
+              <div class="project-card__top">
+                <span class="mono-index">04</span>
+                <span class="mono-badge">Template · Deep Learning</span>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Text Sentiment &amp; Topic Explorer</h3>
+                <p class="project-card__summary">
+                  Fine-tuned lightweight transformer classifier comparing baseline TF-IDF models with contextual embeddings across multi-class text reviews.
+                </p>
+              </div>
+              <div class="project-card__footer">
+                <div class="chip-row chip-row--compact">
+                  <span class="chip chip--subtle">Hugging Face</span>
+                  <span class="chip chip--subtle">Transformers</span>
+                  <span class="chip chip--subtle">Matplotlib</span>
+                </div>
+                <span class="project-card__arrow" aria-hidden="true">↗</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05 EXPERIENCE & ACTIVITIES ==================== -->
+    <section class="section" id="experience" data-observe>
+      <div class="container split-layout">
+        <div class="split-layout__aside">
+          <div class="sticky-head reveal">
+            <span class="section-index">05 / JOURNEY</span>
+            <h2 class="section-title">Experience &amp; <em>Activities</em></h2>
+            <p class="section-desc">
+              Internships, campus clubs, hackathons, and open-source contributions.
+            </p>
+          </div>
+        </div>
+
+        <div class="split-layout__main">
+          <div class="timeline" data-timeline>
+            <div class="timeline__track" aria-hidden="true">
+              <div class="timeline__fill"></div>
+            </div>
+
+            <article class="timeline__item reveal">
+              <div class="timeline__node" aria-hidden="true"></div>
+              <div class="timeline__meta">
+                <span class="mono-badge">2026 — Present</span>
+                <span class="timeline__location">Moradabad, Uttar Pradesh</span>
+              </div>
+              <h3 class="timeline__title">B.Tech First Semester Student</h3>
+              <p class="timeline__org">Institute of Foreign Trade and Management University (IFTMU), Moradabad</p>
+              <ul class="bullet-list">
+                <li>Building core programming skills in Python, C fundamentals, and web technologies (HTML, CSS, JavaScript).</li>
+                <li>Exploring introductory Artificial Intelligence and Machine Learning workflows through hands-on practice and small projects.</li>
+              </ul>
+            </article>
+
+            <article class="timeline__item reveal">
+              <div class="timeline__node" aria-hidden="true"></div>
+              <div class="timeline__meta">
+                <span class="mono-badge">Ongoing</span>
+                <span class="timeline__location">Self-Learning · GitHub</span>
+              </div>
+              <h3 class="timeline__title">Independent Coding &amp; Portfolio Building</h3>
+              <p class="timeline__org">github.com/adityaveer00</p>
+              <ul class="bullet-list">
+                <li>Practicing version control with Git and publishing beginner-friendly code and web projects on GitHub.</li>
+                <li>Preparing to participate in college coding events, hackathons, and collaborative student projects.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 06 RESEARCH & SEMINARS (CV ONLY) ==================== -->
+    <section class="section section--tinted cv-only" id="academic" data-observe>
+      <div class="container split-layout">
+        <div class="split-layout__aside">
+          <div class="sticky-head reveal">
+            <span class="section-index">06 / ACADEMIC CV</span>
+            <h2 class="section-title">Research &amp; <em>Reading</em></h2>
+            <p class="section-desc">
+              Additional academic section visible in Full CV mode — ideal for papers, lab work, and technical writing.
+            </p>
+          </div>
+        </div>
+
+        <div class="split-layout__main">
+          <div class="editorial-rows">
+            <div class="editorial-row reveal">
+              <span class="mono-index">R1</span>
+              <div>
+                <h3>Independent Paper Implementations</h3>
+                <p>Re-implementing foundational ML &amp; DL architectures from scratch in PyTorch to deepen understanding of training dynamics, attention mechanisms, and optimization.</p>
+                <span class="mono-label">Status: Ongoing Study</span>
+              </div>
+            </div>
+            <div class="editorial-row reveal">
+              <span class="mono-index">R2</span>
+              <div>
+                <h3>First-Semester Academic Learning</h3>
+                <p>Currently focused on core B.Tech AI &amp; ML coursework, mathematical foundations, and building beginner coding notebooks.</p>
+                <span class="mono-label">2026 — Present · IFTMU, Moradabad</span>
+              </div>
+            </div>
+            <div class="editorial-row reveal">
+              <span class="mono-index">R3</span>
+              <div>
+                <h3>Research Interests</h3>
+                <p>Efficient Deep Learning · Explainable AI (XAI) · Multimodal Learning · Applied Natural Language Processing · Model Evaluation &amp; Alignment.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 07 CERTIFICATIONS & ACHIEVEMENTS (CV ONLY) ==================== -->
+    <section class="section cv-only" id="certifications" data-observe>
+      <div class="container split-layout">
+        <div class="split-layout__aside">
+          <div class="sticky-head reveal">
+            <span class="section-index">07 / CREDENTIALS</span>
+            <h2 class="section-title">Certifications &amp; <em>Languages</em></h2>
+            <p class="section-desc">
+              Basic foundational certifications and spoken languages.
+            </p>
+          </div>
+        </div>
+
+        <div class="split-layout__main">
+          <div class="cred-grid stagger-group">
+            <div class="cred-card reveal">
+              <span class="mono-label">Basic Certification</span>
+              <h3>Python Programming Basics</h3>
+              <p>Foundational syntax, logic building, functions, and problem solving with Python.</p>
+            </div>
+            <div class="cred-card reveal">
+              <span class="mono-label">Basic Certification</span>
+              <h3>Introduction to AI &amp; Machine Learning</h3>
+              <p>Core concepts of artificial intelligence, supervised learning, and data workflows.</p>
+            </div>
+            <div class="cred-card reveal">
+              <span class="mono-label">Basic Certification</span>
+              <h3>Web Fundamentals (HTML, CSS &amp; JS)</h3>
+              <p>Basics of responsive webpage structure, clean white-theme styling, and interactivity.</p>
+            </div>
+            <div class="cred-card reveal">
+              <span class="mono-label">Languages</span>
+              <h3>English &amp; Hindi</h3>
+              <p>Comfortable reading, writing, and speaking in both English and Hindi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 08 CONTACT ==================== -->
+    <section class="section section--contact" id="contact" data-observe>
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-card__head">
+            <span class="section-index">08 / GET IN TOUCH</span>
+            <h2 class="contact-card__title">
+              Let’s build something <em>intelligent</em> together.
+            </h2>
+            <p class="contact-card__sub">
+              Open to AI/ML internships, collaborative student research, hackathon teams, and software engineering opportunities.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <a class="contact-email" data-field="contactEmailLink" href="mailto:adityaveer0607@gmail.com">
+              <span data-field="contactEmail">adityaveer0607@gmail.com</span>
+            </a>
+            <button type="button" class="btn-outline" id="copyEmailBtn">
+              Copy Email
+            </button>
+          </div>
+
+          <div class="contact-links">
+            <a href="https://github.com/adityaveer00" target="_blank" rel="noopener noreferrer" data-field="githubLink" class="social-link">
+              <span>GitHub · @adityaveer00</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://www.linkedin.com/in/aditya-veer-267a8b42a" target="_blank" rel="noopener noreferrer" data-field="linkedinLink" class="social-link">
+              <span>LinkedIn</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="#top" class="social-link">
+              <span>Back to top</span>
+              <span aria-hidden="true">↑</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>&copy; 2026 <strong data-field="footerName">Aditya Veer</strong> — B.Tech AI &amp; ML</span>
+      <span class="mono-meta">Minimal White Editorial · Scroll-Animated Resume &amp; CV</span>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT DETAIL MODAL ==================== -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="closeProjectModal" aria-label="Close project details">&times;</button>
+      <span class="mono-badge" id="modalCategory">Category</span>
+      <h3 class="modal-title" id="modalTitle">Project Title</h3>
+      <p class="modal-desc" id="modalDesc"></p>
+
+      <div class="modal-section">
+        <span class="mono-label">Key Approach &amp; Highlights</span>
+        <ul class="bullet-list" id="modalHighlights"></ul>
+      </div>
+
+      <div class="modal-section">
+        <span class="mono-label">Technology Stack</span>
+        <div class="chip-row chip-row--compact" id="modalStack"></div>
+      </div>
+
+      <div class="modal-note">
+        Replace sample project content in <code>script.js</code> inside the <code>PROJECTS</code> array with your own live links and results.
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
